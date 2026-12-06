@@ -1,0 +1,1456 @@
+\documentclass[10pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \usepackage[utf8]{inputenc}
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage[spanish]{babel}
+    
+    \usepackage{newunicodechar}
+    \newunicodechar{Δ}{\ensuremath{\Delta}}
+    \newunicodechar{α}{\ensuremath{\alpha}}
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+    \usepackage{etoolbox}
+
+    \AtBeginEnvironment{longtable}{\small}
+    \AtBeginEnvironment{tabular}{\small}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{estudio\_adopcion\_ia}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    
+
+\begin{titlepage}
+    \centering
+
+    \vspace*{2cm}
+
+    {\Large\textbf{UNIVERSIDAD AUSTRAL DE CHILE}\par}
+
+    \vspace{0.5cm}
+
+    {\large Magíster en Informática\par}
+
+    \vspace{2cm}
+
+    \rule{\textwidth}{0.5pt}
+
+    \vspace{1cm}
+
+    {\LARGE\bfseries Informe de investigación\par}
+
+    \vspace{1cm}
+
+    \rule{\textwidth}{0.5pt}
+
+    \vspace{2cm}
+
+    {\large\textbf{Asignatura}\par}
+
+    \vspace{0.3cm}
+
+    {\large Herramientas estadísticas para la investigación\par}
+
+    \vspace{2cm}
+
+    {\large\textbf{Autor}\par}
+
+    \vspace{0.3cm}
+
+    {\large Thomas González\par}
+
+    \vfill
+
+    {\large 4 de diciembre de 2026\par}
+
+\end{titlepage}
+
+
+    
+    
+
+    
+    \section{Adopción de inteligencia artificial y desempeño
+económico:}\label{adopciuxf3n-de-inteligencia-artificial-y-desempeuxf1o-econuxf3mico}
+
+    \subsection{Un análisis estadístico de las relaciones entre
+automatización, colaboración humano-IA y crecimiento de ingresos en
+industrias globales
+(2020--2025).}\label{un-anuxe1lisis-estaduxedstico-de-las-relaciones-entre-automatizaciuxf3n-colaboraciuxf3n-humano-ia-y-crecimiento-de-ingresos-en-industrias-globales-20202025.}
+
+    \subsubsection{1. Contexto}\label{contexto}
+
+La adopción de la IA en el ambiente profesional y educativo ha
+significado un cambio en el enfoque de lo que se pide hacer. Si antes el
+trabajo consistia en resolver problemas (escribir código, dibujar un
+plano, editar contenido, etc.), ahora es más rentable saber definir bien
+un problema, de forma que la IA lo entienda claro y pueda resolverlo por
+nosotros. A partir de esto se podría inferir que una mayor adopción de
+la IA en el ambiente profesional implicaría un aumento en el
+rendimiento, entendiéndolo como:
+\[\text{Rendimiento} = \frac{\text{cantidad producida}}{\text{tiempo} \times \text{costo}}\]
+Podemos explicar estas variables con frases que comunmente rodean al uso
+de la IA, como: * Cantidad producida: ``Con la IA, un desarrollador
+puede escribir 4 veces más código trabajando la misma cantidad de
+horas''. * Tiempo: ``Con la IA tardamos menos en realizar el mismo
+trabajo''. ``Gracias a la IA, en semanas se pudo resolver un problema
+que llevaba más de un siglo sin solución''. * Costo: Esto es delicado,
+ya que aquí debemos notar que el costo de una IA es bajo en comparación
+con el de un trabajador humano, pero no aporta positivamente a la
+empleabilidad en la sociedad, es por ello que se vuelve polémico en
+algunos entornos mencionar a la IA como un factor de reducción de
+costos. Sin embargo, lo es.
+
+El presente estudio busca explicar si existe o no un aumento de
+desempeño económico atribuible a la integración de las diferentes IAs en
+ambientes profesionales.
+
+    \subsubsection{2. Datos}\label{datos}
+
+URL:
+https://www.kaggle.com/datasets/atharvasoundankar/impact-of-ai-on-digital-media-2020-2025
+
+Este conjunto de datos explora la influencia del contenido generado por
+la IA en varias industrias, incluyendo el periodismo, las redes
+sociales, el entretenimiento y el marketing. Proporciona información
+sobre el sentimiento público, las tendencias de compromiso, el impacto
+económico y las respuestas regulatorias a lo largo del tiempo.
+\emph{(Traducido desde la web de Kaggle).}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                                      0       1
+2         3           4
+Country                                     South Korea   China
+USA    France      France
+Year                                               2022    2025
+2022      2021        2021
+Industry                                          Media   Legal
+Automotive     Legal      Gaming
+AI Adoption Rate (\%)                              44.29   34.75
+81.06     85.24       78.95
+AI-Generated Content Volume (TBs per year)        33.09   66.74
+96.13     93.76       45.62
+Job Loss Due to AI (\%)                            16.77   46.89
+10.66      27.7       17.45
+Revenue Increase Due to AI (\%)                    46.12   52.46
+45.6     78.24        1.05
+Human-AI Collaboration Rate (\%)                   74.79   26.17
+39.66     29.45        21.7
+Top AI Tools Used                                  Bard  DALL-E  Stable
+Diffusion    Claude  Midjourney
+Regulation Status                                Strict  Strict
+Moderate  Moderate      Strict
+Consumer Trust in AI (\%)                          40.77   35.67
+54.47     51.84       41.77
+Market Share of AI Companies (\%)                  18.73   35.02
+22.76      1.93       21.41
+
+
+                                            count        mean        std
+min        25\%       50\%        75\%      max
+Year                                        200.0  2022.31500   1.825496
+2020.00  2021.0000  2022.000  2024.0000  2025.00
+AI Adoption Rate (\%)                        200.0    54.26585  24.218067
+10.53    33.2225    53.310    76.2200    94.76
+AI-Generated Content Volume (TBs per year)  200.0    46.07260  29.161220
+1.04    20.3225    44.320    71.6200    99.06
+Job Loss Due to AI (\%)                      200.0    25.78825  13.901105
+0.09    14.9950    25.735    37.4175    49.71
+Revenue Increase Due to AI (\%)              200.0    39.71945  23.829545
+0.14    17.9075    42.100    58.6975    79.55
+Human-AI Collaboration Rate (\%)             200.0    54.10215  19.247079
+20.21    37.7700    54.515    69.4025    88.29
+Consumer Trust in AI (\%)                    200.0    59.42515  17.319668
+30.12    44.7550    59.215    74.8850    89.88
+Market Share of AI Companies (\%)            200.0    26.56955  14.023729
+1.18    14.0525    27.390    38.4325    49.28
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Country                                           str
+Year                                            int64
+Industry                                          str
+AI Adoption Rate (\%)                          float64
+AI-Generated Content Volume (TBs per year)    float64
+Job Loss Due to AI (\%)                        float64
+Revenue Increase Due to AI (\%)                float64
+Human-AI Collaboration Rate (\%)               float64
+Top AI Tools Used                                 str
+Regulation Status                                 str
+Consumer Trust in AI (\%)                      float64
+Market Share of AI Companies (\%)              float64
+dtype: object
+    \end{Verbatim}
+
+    Variables categóricas: * Country * Industry * Top AI Tools Used *
+Regulation Status
+
+Variables cuantitativas: * Year * AI Adoption Rate (\%) * AI-Generated
+Content Volume (TBs per year) * \textbf{{[}V.D.*{]}} Job Loss Due to AI
+(\%) * \textbf{{[}V.D.*{]}} Revenue Increase Due to AI (\%) * Human-AI
+Collaboration Rate (\%) * Consumer Trust in AI (\%) * Market Share of AI
+Companies (\%)
+
+(*) {[}V.D.{]} -\textgreater{} Variable dependiente: objeto de interés.
+
+    \subsubsection{3. Pregunta de investigación y definición de la prueba de
+hipótesis}\label{pregunta-de-investigaciuxf3n-y-definiciuxf3n-de-la-prueba-de-hipuxf3tesis}
+
+¿En qué medida la adopción de inteligencia artificial, la colaboración
+humano-IA, la confianza del consumidor y otras características del
+mercado explican las variaciones en el incremento de ingresos asociado
+al uso de IA?
+
+Del sondeo inicial de las variables aleatorias, podemos definir los
+siguientes parámetros:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Función
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dependiente (Y) & Revenue Increase Due to AI (\%) & Resultado que
+queremos explicar \\
+Independiente (X1) & AI Adoption Rate (\%) & Nivel de adopción de IA \\
+Independiente (X2) & AI-Generated Content Volume (TBs per year) &
+Volumen de contenido generado \\
+Independiente (X3) & Job Loss Due to AI (\%) & Pérdida de empleos \\
+Independiente (X4) & Human-AI Collaboration Rate (\%) & Colaboración
+humano-IA \\
+Independiente (X5) & Consumer Trust in AI (\%) & Confianza del
+consumidor \\
+Independiente (X6) & Market Share of AI Companies (\%) & Participación
+de mercado \\
+Control & Country & País \\
+Control & Industry & Industria \\
+Control & Year & Año \\
+\end{longtable}
+
+La prueba de hipótesis queda entonces:
+
+\begin{itemize}
+\tightlist
+\item
+  H0: Las variables explicativas no presentan una asociación
+  estadísticamente significativa con el incremento de ingresos.
+\item
+  H1: Al menos una de las variables explicativas presenta una asociación
+  estadísticamente significativa con el incremento de ingresos.
+\end{itemize}
+
+No asumiremos de antemano que todas las relaciones son lineales, ni que
+todas las variables tienen un efecto positivo.
+
+    \subsubsection{4. Análisis exploratorio}\label{anuxe1lisis-exploratorio}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Variables identificadas:
+\{'year': 'year', 'country': 'country', 'industry': 'industry', 'ai\_tools':
+'top\_ai\_tools\_used', 'regulation': 'regulation\_status', 'adoption':
+'ai\_adoption\_rate', 'content': 'ai\_generated\_content\_volume\_tbs\_per\_year',
+'job\_loss': 'job\_loss\_due\_to\_ai', 'collaboration':
+'human\_ai\_collaboration\_rate', 'trust': 'consumer\_trust\_in\_ai', 'revenue':
+'revenue\_increase\_due\_to\_ai', 'market\_share': 'market\_share\_of\_ai\_companies'\}
+
+Dimensiones del conjunto preparado: (200, 12)
+year               int64
+country              str
+industry             str
+ai\_tools             str
+regulation           str
+adoption         float64
+content          float64
+job\_loss         float64
+collaboration    float64
+trust            float64
+revenue          float64
+market\_share     float64
+dtype: object
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+ESTADÍSTICA DESCRIPTIVA
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+               count        mean        std      min        25\%       50\%  \textbackslash{}
+year           200.0  2022.31500   1.825496  2020.00  2021.0000  2022.000   
+adoption       200.0    54.26585  24.218067    10.53    33.2225    53.310   
+content        200.0    46.07260  29.161220     1.04    20.3225    44.320   
+job\_loss       200.0    25.78825  13.901105     0.09    14.9950    25.735   
+collaboration  200.0    54.10215  19.247079    20.21    37.7700    54.515   
+trust          200.0    59.42515  17.319668    30.12    44.7550    59.215   
+revenue        200.0    39.71945  23.829545     0.14    17.9075    42.100   
+market\_share   200.0    26.56955  14.023729     1.18    14.0525    27.390   
+
+                     75\%      max  
+year           2024.0000  2025.00  
+adoption         76.2200    94.76  
+content          71.6200    99.06  
+job\_loss         37.4175    49.71  
+collaboration    69.4025    88.29  
+trust            74.8850    89.88  
+revenue          58.6975    79.55  
+market\_share     38.4325    49.28  
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+VALORES FALTANTES
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+               Missing  Percentage
+year                 0         0.0
+country              0         0.0
+industry             0         0.0
+ai\_tools             0         0.0
+regulation           0         0.0
+adoption             0         0.0
+content              0         0.0
+job\_loss             0         0.0
+collaboration        0         0.0
+trust                0         0.0
+revenue              0         0.0
+market\_share         0         0.0
+    \end{Verbatim}
+
+    
+    \subparagraph{4.1. ECDF}\label{ecdf}
+
+Utilizamos \textbf{sns.ecdfplot()}, que estima la función de
+distribución acumulada empírica:
+
+\[F_n(x) = \frac{1}{n}\sum_{i=1}^{n}I(X_i \leq x)\]
+
+Esto permite observar directamente qué proporción de las observaciones
+presenta valores menores o iguales a un determinado valor de la
+variable. A diferencia del histograma, la ECDF no depende de la elección
+del número de intervalos (bins) y permite comparar distribuciones,
+identificar asimetrías y examinar cuantiles empíricos.
+
+Notar que en el eje `x' los valores están normalizados.
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_13_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \subparagraph{4.2. Boxplots}\label{boxplots}
+
+Usamos este tipo de gráficos para entender en qué rango de valores se
+mueven los datos de manera visual. Si revisamos cada variable podemos
+aproximar los valores:
+
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Variable & min & \%25 & \%50 & \%75 & max \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adoption & \textasciitilde10 & \textasciitilde33 & \textasciitilde53 &
+\textasciitilde77 & \textasciitilde95 \\
+Job Loss & \textasciitilde0 & \textasciitilde15 & \textasciitilde26 &
+\textasciitilde37 & \textasciitilde50 \\
+Trust & \textasciitilde30 & \textasciitilde44 & \textasciitilde59 &
+\textasciitilde75 & \textasciitilde90 \\
+Content & \textasciitilde1 & \textasciitilde20 & \textasciitilde44 &
+\textasciitilde71 & \textasciitilde99 \\
+Collaboration & \textasciitilde20 & \textasciitilde37 &
+\textasciitilde55 & \textasciitilde69 & \textasciitilde88 \\
+Revenue & \textasciitilde0 & \textasciitilde18 & \textasciitilde42 &
+\textasciitilde58 & \textasciitilde80 \\
+Market share & \textasciitilde1 & \textasciitilde14 & \textasciitilde27
+& \textasciitilde38 & \textasciitilde49 \\
+\end{longtable}
+
+Si comprobamos estas estimaciones observacionales con el cuadro de
+estadística descriptiva más arriba, se confirma la correspondencia entre
+datos y gráfico.
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_15_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \subparagraph{4.3. Evolución temporal}\label{evoluciuxf3n-temporal}
+
+En el siguiente gráfico se muestra la tendencia de la media anual de
+cada variable. Con esta información se puede contruir un resumen de
+tendencias por variable, lo que nos permitiría observar rápidamente
+cuáles variables tienen una tendencia más similar a los ingresos,
+buscando de esta manera responder a una pregunta más simple: ¿Aumentarán
+los ingresos en un año determinado, dadas las tendencias en las otras
+variables?
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+VBox(children=(HBox(children=(SelectMultiple(description='Industry', index=(0,), layout=Layout(height='110px',…
+    \end{Verbatim}
+
+    
+    La tabla `Dirección de variación interanual y similitud con respecto a
+los ingresos' muestra si aumenta o disminuye una variable año tras año.
+Dado que son porcentajes resumenes, el enfoque es medir la tendencia de
+la media anual por cada variable. Se le agregó la posibilidad de filtrar
+por cada industria y por cada país, con intención de analizar
+independientemente cada valor de dichas categorías y así determinar
+``correlación de tendencias''.
+
+    \subsubsection{5. Inferencia estadística y tests de
+hipótesis}\label{inferencia-estaduxedstica-y-tests-de-hipuxf3tesis}
+
+\paragraph{5.1 Comparación entre pares de grupos: T-test de Welch y
+Mann-Whitney}\label{comparaciuxf3n-entre-pares-de-grupos-t-test-de-welch-y-mann-whitney}
+
+Por cada variable numérica, se dividen las observaciones en dos grupos
+según su mediana. Con estos grupos se calculan los estadísticos del
+T-test de Welch y de Mann-Whitney, para poder comprobar si alguna de
+estas variables puede explicar por si misma el aummento en ingresos por
+uso de IAs.
+
+Hipótesis: \[H_0:\mu_{\text{alta}}=\mu_{\text{baja}}\]
+\[H_1:\mu_{\text{alta}}\neq\mu_{\text{baja}}\]
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Resultados T-Test de Welch y Mann-Whitney con α ajustado en 0.07
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                            year   adoption    content  \textbackslash{}
+Media (Baja)                             43.7120    39.8444    39.1406   
+Media (Alta)                             37.1127    39.5945    40.2983   
+Mediana (Baja)                           47.8000    42.2050    41.6800   
+Mediana (Alta)                           33.4400    42.1000    42.8250   
+Welch - Estadístico                      -1.9689    -0.0740     0.3428   
+Welch - p-value                           0.0505     0.9411     0.7321   
+Mann-Whitney - Estadístico             4029.5000  4989.0000  5095.0000   
+Mann-Whitney - p-value                    0.0611     0.9795     0.8174   
+Welch - Significativo (α<0.07)            1.0000     0.0000     0.0000   
+Mann-Whitney - Significativo (α<0.07)     1.0000     0.0000     0.0000   
+
+                                        job\_loss  collaboration      trust  \textbackslash{}
+Media (Baja)                             36.5652        37.4047    38.4940   
+Media (Alta)                             42.8737        42.0342    40.9449   
+Mediana (Baja)                           35.5000        34.6100    42.4350   
+Mediana (Alta)                           47.7150        47.3600    42.1000   
+Welch - Estadístico                       1.8839         1.3768     0.7264   
+Welch - p-value                           0.0610         0.1701     0.4684   
+Mann-Whitney - Estadístico             5771.5000      5571.0000  5303.5000   
+Mann-Whitney - p-value                    0.0596         0.1633     0.4591   
+Welch - Significativo (α<0.07)            1.0000         0.0000     0.0000   
+Mann-Whitney - Significativo (α<0.07)     1.0000         0.0000     0.0000   
+
+                                       market\_share  
+Media (Baja)                                39.8643  
+Media (Alta)                                39.5746  
+Mediana (Baja)                              39.5050  
+Mediana (Alta)                              43.5200  
+Welch - Estadístico                         -0.0857  
+Welch - p-value                              0.9318  
+Mann-Whitney - Estadístico                4941.5000  
+Mann-Whitney - p-value                       0.8873  
+Welch - Significativo (α<0.07)               0.0000  
+Mann-Whitney - Significativo (α<0.07)        0.0000  
+    \end{Verbatim}
+
+    
+    Dado que el p-value obtenido en los T-test de Welch es mayor que 0.05 en
+todo los casos, se ajustará el valor de α = 0.07. Con este ajuste ahora
+podemos ver que las variables `year' y `job\_loss' podrían rechazar la
+hipótesis nula y explicar la variación en los ingresos debidos al uso de
+IA.
+
+Mann-Whitney también da un p-value mayor al umbral de α = 0.05, por lo
+tanto también se ajusta a 0.07, confirmando las mismas variables `year'
+y `job\_loss'.
+
+La variable `collaboration' devuelve un p-value que no permite rechazar
+la hipótesis nula, pero podríamos considerar analizarla más adelante, en
+conjunto con una o más variables a la vez, para ver su injerencia
+conjunta en el resultado que buscamos.
+
+    \paragraph{5.2. Comparación entre n-grupos: ANOVA y
+Kruskal-Wallis}\label{comparaciuxf3n-entre-n-grupos-anova-y-kruskal-wallis}
+
+Aquí evaluaremos si existen diferencias en los ingresos que puedan
+explicarse según las variables categóricas, mediante la segmentación de
+los datos por pais, industria, herramienta de IA y regulación. Para el
+cálculo utilizamos los estadísticos de análisis de la varianza (ANOVA) y
+Kruskal-Wallis.
+
+Hipótesis: \[H_0:\mu_1=\mu_2=\cdots=\mu_k\]
+\[H_1:\text{al menos una distribución difiere}\] \emph{k}: número de
+grupos
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                          country  industry  ai\_tools  regulation
+Número de grupos          10.0000   10.0000    7.0000      3.0000
+ANOVA - F                  0.6617    0.6124    0.4121      0.9467
+ANOVA - p-value            0.7428    0.7856    0.8705      0.3898
+Kruskal-Wallis - H         6.1960    5.0967    2.3359      1.9982
+Kruskal-Wallis - p-value   0.7202    0.8258    0.8864      0.3682
+    \end{Verbatim}
+
+    
+    El resultado de ANOVA nos indica que no se rechaza la hipótesis nula,
+dado que: - El menor p-value obtenido fue de 0.3898, lo cuál no nos
+permite rechazar la hipótesis nula, ya que podemos afirmar que con un
+38.98\% de probabilidad las diferencias entre las medias de los grupos
+no se deben a la regulación. - Para la misma variable `regulation' el
+estadístico F = 0.9467 cercano pero menor a 1 indica que las medias de
+los grupos varian similar entre-grupos e intra-grupos.
+
+En cuanto a Kruskal-Wallis podemos ver que su p-value y su estadístico H
+confirman lo mismo que ANOVA. Sin embargo, al ser la variable con menor
+p-value, más adelante en este estudio podría interesar incluirla en una
+función de regresión.
+
+    \subsubsection{6. Bootstrap
+no-paramétrico}\label{bootstrap-no-paramuxe9trico}
+
+Intervalos de confianza
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Media estimada: 39.695239275
+IC 95\%: [36.38549375 42.9733725 ]
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_26_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+Diferencia estimada: -0.3251669900000013
+IC 95\%: [-6.9537675  6.1322175]
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_27_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    Del resultado de bootstrap se puede concluir que la media está en torno
+al 39.7 con un margen de error de +-3.3 y que la diferencia entre grupos
+es muy baja, no significativa para el estudio, además en el intervalo de
+confianza se incluye el 0, con lo que podría no haber diferencia entre
+grupos.
+
+    \subsubsection{7. Análisis de asociación entre variables
+aleatorias}\label{anuxe1lisis-de-asociaciuxf3n-entre-variables-aleatorias}
+
+\paragraph{7.1. Matriz de correlaciones}\label{matriz-de-correlaciones}
+
+Correlaciones, Distribución conjunta
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_30_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_30_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    No se detecta correlación significativa entre las variables, sin
+embargo, del análisis en el punto 4.3. se pueden afinar los datos para
+obtener correlaciones para ciertos grupos, pero no serán representativos
+para todos los casos.
+
+    \paragraph{7.2. Contraste de correlaciones
+individuales}\label{contraste-de-correlaciones-individuales}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+        Variable   Pearson  Pearson\_pvalue  Spearman  Spearman\_pvalue    N  \textbackslash{}
+2       job\_loss  0.152893        0.030664  0.148841         0.035425  200   
+3  collaboration  0.081275        0.252587  0.076638         0.280759  200   
+4          trust  0.028598        0.687693  0.032844         0.644297  200   
+1        content  0.029310        0.680338  0.020355         0.774813  200   
+0       adoption  0.001883        0.978892  0.006482         0.927412  200   
+5   market\_share  0.006712        0.924853  0.001745         0.980440  200   
+
+   Pearson\_pvalue\_adjusted  Spearman\_pvalue\_adjusted  
+2                 0.183982                  0.212548  
+3                 0.757760                  0.842277  
+4                 0.978892                  0.980440  
+1                 0.978892                  0.980440  
+0                 0.978892                  0.980440  
+5                 0.978892                  0.980440  
+    \end{Verbatim}
+
+    
+    Los resultados de Pearson y Spearman nos indican que existe una
+correlación con la variable `job\_loss', es una correlación débil, pero
+los p-value \textless{} 0.05 para ambos estadísticos confirman que
+habría una correlación suficientemente significativa.
+
+    \subsubsection{8. Modelamiento mediante
+regresiones}\label{modelamiento-mediante-regresiones}
+
+\paragraph{8.1. Regresión lineal
+simple}\label{regresiuxf3n-lineal-simple}
+
+Primero estudiaremos la relación entre adopción de IA e incremento de
+ingresos. \[Y_i=\beta_0+\beta_1X_i+\epsilon_i\]
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+                            OLS Regression Results
+==============================================================================
+Dep. Variable:                revenue   R-squared:                       0.023
+Model:                            OLS   Adj. R-squared:                  0.018
+Method:                 Least Squares   F-statistic:                     4.481
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):             0.0355
+Time:                        23:49:22   Log-Likelihood:                -915.11
+No. Observations:                 200   AIC:                             1834.
+Df Residuals:                     198   BIC:                             1841.
+Df Model:                           1
+Covariance Type:                  HC3
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         32.9605      3.563      9.250      0.000      25.977      39.944
+job\_loss       0.2621      0.124      2.117      0.034       0.019       0.505
+==============================================================================
+Omnibus:                       96.599   Durbin-Watson:                   1.979
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               12.319
+Skew:                          -0.071   Prob(JB):                      0.00211
+Kurtosis:                       1.792   Cond. No.                         61.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_36_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    El resultado muestra una relación positiva y estadísticamente
+significativa entre la variable `job\_loss' y el incremento de ingresos,
+variable `revenue', pero con muy baja capacidad explicativa. Esto quiere
+decir que a pesar de existir evidencia de asociación entre ambas
+variables, `job\_loss' por sí sola no permite explicar adecuadamente la
+variación de `revenue'.
+
+    \paragraph{8.2. Regresión lineal
+múltiple}\label{regresiuxf3n-lineal-muxfaltiple}
+
+Incorporaremos las variables cuantitativas disponibles.
+\[Y_i=\beta_0+\beta_1X_{1i}+\cdots+\beta_pX_{pi}+\epsilon_i\]
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+                            OLS Regression Results
+==============================================================================
+Dep. Variable:                revenue   R-squared:                       0.116
+Model:                            OLS   Adj. R-squared:                 -0.023
+Method:                 Least Squares   F-statistic:                    0.9207
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):              0.582
+Time:                        23:50:11   Log-Likelihood:                -905.15
+No. Observations:                 200   AIC:                             1866.
+Df Residuals:                     172   BIC:                             1959.
+Df Model:                          27
+Covariance Type:                  HC3
+================================================================================
+================
+                                   coef    std err          z      P>|z|
+[0.025      0.975]
+--------------------------------------------------------------------------------
+----------------
+Intercept                     1261.4760   2147.445      0.587      0.557
+-2947.440    5470.392
+C(country)[T.Canada]           -17.0979     10.580     -1.616      0.106
+-37.835       3.639
+C(country)[T.China]            -12.4192      9.558     -1.299      0.194
+-31.153       6.315
+C(country)[T.France]           -15.1908      8.663     -1.754      0.080
+-32.170       1.788
+C(country)[T.Germany]          -14.3387      9.783     -1.466      0.143
+-33.512       4.835
+C(country)[T.India]            -12.5142      8.881     -1.409      0.159
+-29.920       4.892
+C(country)[T.Japan]            -18.9439      8.839     -2.143      0.032
+-36.267      -1.621
+C(country)[T.South Korea]      -20.1286      9.170     -2.195      0.028
+-38.101      -2.156
+C(country)[T.UK]               -17.7692      9.574     -1.856      0.063
+-36.533       0.995
+C(country)[T.USA]               -6.2268      8.815     -0.706      0.480
+-23.503      11.050
+C(industry)[T.Education]        -4.0615      8.639     -0.470      0.638
+-20.994      12.871
+C(industry)[T.Finance]         -10.6491      9.031     -1.179      0.238
+-28.350       7.052
+C(industry)[T.Gaming]          -10.8729      7.863     -1.383      0.167
+-26.285       4.539
+C(industry)[T.Healthcare]       -2.4082      8.731     -0.276      0.783
+-19.520      14.704
+C(industry)[T.Legal]             0.2315      9.693      0.024      0.981
+-18.767      19.230
+C(industry)[T.Manufacturing]    -3.2945      7.776     -0.424      0.672
+-18.536      11.947
+C(industry)[T.Marketing]        -6.1824      8.580     -0.721      0.471
+-22.999      10.634
+C(industry)[T.Media]             1.1141      7.127      0.156      0.876
+-12.855      15.083
+C(industry)[T.Retail]           -6.6859      8.767     -0.763      0.446
+-23.870      10.498
+C(regulation)[T.Moderate]       -5.5259      4.538     -1.218      0.223
+-14.419       3.368
+C(regulation)[T.Strict]         -7.0788      4.778     -1.482      0.138
+-16.443       2.285
+adoption                         0.0240      0.085      0.282      0.778
+-0.143       0.191
+content                         -0.0048      0.071     -0.067      0.946
+-0.143       0.134
+job\_loss                         0.3136      0.155      2.019      0.043
+0.009       0.618
+collaboration                    0.0942      0.101      0.930      0.353
+-0.104       0.293
+trust                           -0.0104      0.110     -0.094      0.925
+-0.227       0.206
+market\_share                     0.0444      0.132      0.338      0.736
+-0.213       0.302
+year                            -0.6005      1.062     -0.565      0.572
+-2.682       1.481
+==============================================================================
+Omnibus:                       51.175   Durbin-Watson:                   2.050
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):                9.864
+Skew:                          -0.027   Prob(JB):                      0.00721
+Kurtosis:                       1.913   Cond. No.                     2.46e+06
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 2.46e+06. This might indicate that there are
+strong multicollinearity or other numerical problems.
+    \end{Verbatim}
+
+    La incorporación de variables categóricas aumenta el R² respecto del
+modelo anterior (0.023 a 0.116), pero no explica mejor la variación en
+`revenue'. El R² ajustado negativo y la falta de significancia global
+indican que este conjunto de variables no permiten explicar
+adecuadamente las variaciones de `revenue'.
+
+    \paragraph{8.3. Regresión para respuestas discretas: regresión
+logística}\label{regresiuxf3n-para-respuestas-discretas-regresiuxf3n-loguxedstica}
+
+Dado que no ha sido posible representar los datos en un modelo concreto,
+utilizaremos regresión logística para poder predecir tendencia. El foco
+será poder saber si los igresos subirán o baján, simulando valores para
+los futuros años. Este enfoque permite, en la práctica, que la toma de
+decisiones de una gerencia pueda gestionar las variables independientes
+(usar más IA, invertir más, despedir menos, etc.), para dirigir las
+métricas en pro de generar un aumento de ingresos.
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Duplicados por entidad y año: 28
+
+Distribución de la variable objetivo:
+direction
+1    0.560976
+0    0.439024
+Name: proportion, dtype: float64
+
+Cantidad de observaciones:
+41
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Accuracy: 0.3333333333333333
+
+Matriz de confusión:
+[[2 3]
+ [1 0]]
+
+Reporte de clasificación:
+              precision    recall  f1-score   support
+
+           0       0.67      0.40      0.50         5
+           1       0.00      0.00      0.00         1
+
+    accuracy                           0.33         6
+   macro avg       0.33      0.20      0.25         6
+weighted avg       0.56      0.33      0.42         6
+
+ROC-AUC: 0.4
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Variables simuladas:
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+        country       industry  year  adoption  content  job\_loss  \textbackslash{}
+0   South Korea     Automotive  2026     93.74    92.36     20.08   
+1        France  Manufacturing  2026    100.00   105.27     22.80   
+2   South Korea      Education  2026     94.55    81.92     16.55   
+3         China      Education  2026     73.30   114.48     73.47   
+4            UK          Legal  2026     21.03    92.34     20.61   
+5         China         Retail  2026     22.85   110.92      0.00   
+6     Australia     Healthcare  2026      2.01     0.00      0.00   
+7            UK        Finance  2026     95.43    18.70      0.72   
+8         Japan      Education  2026      0.00    63.08     38.37   
+9       Germany  Manufacturing  2026     83.05    99.71      0.00   
+10          USA      Education  2026    100.00    71.07     63.29   
+11       Canada  Manufacturing  2026      0.00    77.18     24.60   
+12      Germany     Automotive  2026    100.00    11.30     34.11   
+13        India  Manufacturing  2026     75.19   101.06     66.99   
+14       Canada     Automotive  2026      0.00     0.00     54.58   
+
+    collaboration   trust  market\_share  
+0          100.00   72.93         71.45  
+1           69.13   89.69         24.99  
+2           65.59  100.00          0.00  
+3           91.83   38.11         15.61  
+4           50.37   11.55          9.17  
+5           54.67   93.34         14.95  
+6            7.74    7.66         14.56  
+7          100.00   18.11         75.14  
+8           87.27  100.00         38.96  
+9           99.56   48.00          0.00  
+10          90.32   29.03         38.39  
+11         100.00   86.36         22.58  
+12          72.49   39.89         81.95  
+13          81.85   84.93         38.32  
+14          60.50  100.00         67.92  
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+PREDICCIONES PARA LOS PRÓXIMOS TRES AÑOS
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+       country    industry  year  adoption  content  job\_loss  collaboration  \textbackslash{}
+43   Australia  Automotive  2026    100.00    36.09      0.00         100.00   
+128  Australia  Automotive  2027     87.34    77.48      1.91         100.00   
+213  Australia  Automotive  2028    100.00    39.76      0.00         100.00   
+60   Australia     Finance  2026     15.61   176.52      2.04          78.39   
+145  Australia     Finance  2027     28.91   174.31     24.98          66.71   
+..         {\ldots}         {\ldots}   {\ldots}       {\ldots}      {\ldots}       {\ldots}            {\ldots}   
+158        USA       Media  2027     54.86   102.85     42.69         100.00   
+243        USA       Media  2028     56.26   110.12     56.50         100.00   
+62         USA      Retail  2026     25.33    36.88     17.63         100.00   
+147        USA      Retail  2027     48.10     0.34      0.00         100.00   
+232        USA      Retail  2028     53.83     0.00      0.00         100.00   
+
+      trust  market\_share  probability\_increase             prediction  
+43    86.89         46.74                 93.69                 SUBIRÁ  
+128   84.54         53.41                 76.87                 SUBIRÁ  
+213  100.00         25.18                 97.71                 SUBIRÁ  
+60     0.86         33.31                 18.90  BAJARÁ O SE MANTENDRÁ  
+145   15.92         55.65                  2.41  BAJARÁ O SE MANTENDRÁ  
+..      {\ldots}           {\ldots}                   {\ldots}                    {\ldots}  
+158   51.04         43.57                  7.47  BAJARÁ O SE MANTENDRÁ  
+243   72.43         23.27                  8.74  BAJARÁ O SE MANTENDRÁ  
+62    81.50         26.99                 51.08                 SUBIRÁ  
+147   75.07         42.67                 77.94                 SUBIRÁ  
+232   65.34         16.12                 96.96                 SUBIRÁ  
+
+[255 rows x 11 columns]
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+   year  total\_predictions  probability\_increase  predicted\_increases  \textbackslash{}
+0  2026                 85                 54.08                   49   
+1  2027                 85                 45.71                   38   
+2  2028                 85                 45.21                   40   
+
+   predicted\_decreases  predicted\_increases\_pct  
+0                   36                    57.65  
+1                   47                    44.71  
+2                   45                    47.06  
+    \end{Verbatim}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_47_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    Con regresión logística podemos aproximar una predicción de tendencia
+(subirá, bajará o se mantendrá igual). No es una predicción causal ya
+que el modelo estima relaciones entre las variables independientes y la
+probabilidad de que los ingresos aumenten. No demuestra, por ejemplo,
+que la adopción de IA por si misma, u otra variable, sean la responsable
+de ese aumento. Más bien, sirve de guía para entender donde concentrar
+los esfuerzos si es que se quiere un resultado específico.
+
+    \subsubsection{9. Reducción de dimensionalidad
+(PCA)}\label{reducciuxf3n-de-dimensionalidad-pca}
+
+\paragraph{9.1. Aplicación de PCA}\label{aplicaciuxf3n-de-pca}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+  Component  Explained Variance  Cumulative Variance
+0       PC1            0.177167             0.177167
+1       PC2            0.164691             0.341858
+2       PC3            0.151331             0.493189
+3       PC4            0.139300             0.632489
+4       PC5            0.129228             0.761717
+5       PC6            0.123214             0.884931
+6       PC7            0.115069             1.000000
+    \end{Verbatim}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_50_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \paragraph{9.2. Interpretación de los
+componentes}\label{interpretaciuxf3n-de-los-componentes}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+CARGAS DE LOS COMPONENTES
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                    PC1       PC2       PC3       PC4       PC5       PC6  \textbackslash{}
+adoption      -0.203074  0.633991  0.147095  0.085132 -0.211718  0.672825   
+content        0.316585 -0.160773  0.114512  0.895934 -0.158266  0.011813   
+job\_loss       0.596196  0.230939 -0.270839  0.010176  0.049844  0.213579   
+collaboration  0.220176  0.235246  0.683500 -0.169173 -0.471931 -0.390803   
+trust          0.403117 -0.421583 -0.156246 -0.362483 -0.519377  0.348467   
+market\_share   0.026157  0.458831 -0.613441  0.044791 -0.355526 -0.472035   
+revenue        0.539833  0.274364  0.154922 -0.167124  0.555673 -0.067656   
+
+                    PC7  
+adoption      -0.174397  
+content       -0.181458  
+job\_loss       0.685317  
+collaboration  0.157934  
+trust         -0.335820  
+market\_share  -0.247503  
+revenue       -0.517710  
+    \end{Verbatim}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_52_2.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \paragraph{9.3. Visualización de observaciones mediante
+PCA}\label{visualizaciuxf3n-de-observaciones-mediante-pca}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_54_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \subsubsection{10. Modelos de mezcla de gaussianas
+(GMM)}\label{modelos-de-mezcla-de-gaussianas-gmm}
+
+\paragraph{10.1. Selección del número de
+componentes}\label{selecciuxf3n-del-nuxfamero-de-componentes}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+   Clusters          BIC          AIC
+0         1  3576.846312  3487.791743
+1         2  3665.401992  3483.994537
+2         3  3765.608578  3491.848237
+3         4  3835.533556  3469.420328
+4         5  3940.312149  3481.846035
+5         6  3994.909237  3444.090236
+6         7  4090.207056  3447.035169
+7         8  4186.799076  3451.274303
+    \end{Verbatim}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_56_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \paragraph{10.2. Entrenamiento del modelo
+GMM}\label{entrenamiento-del-modelo-gmm}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Número óptimo de componentes: 1
+
+Distribución de observaciones por cluster:
+GMM\_Cluster
+0    200
+Name: count, dtype: int64
+    \end{Verbatim}
+
+    \paragraph{10.3. Visualización de los
+grupos}\label{visualizaciuxf3n-de-los-grupos}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{estudio_adopcion_ia_files/estudio_adopcion_ia_60_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \paragraph{10.4. Caracterización de los
+grupos}\label{caracterizaciuxf3n-de-los-grupos}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+             adoption  content  job\_loss  collaboration     trust  \textbackslash{}
+GMM\_Cluster                                                         
+0            54.26585  46.0726  25.78825       54.10215  59.42515   
+
+             market\_share   revenue  
+GMM\_Cluster                          
+0                26.56955  39.71945  
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+industry     Automotive  Education  Finance  Gaming  Healthcare  Legal  \textbackslash{}
+GMM\_Cluster                                                              
+0                 0.095      0.085     0.07   0.135       0.085  0.085   
+
+industry     Manufacturing  Marketing  Media  Retail  
+GMM\_Cluster                                           
+0                     0.09      0.095  0.155   0.105  
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+country      Australia  Canada  China  France  Germany  India  Japan  \textbackslash{}
+GMM\_Cluster                                                            
+0                0.075    0.08  0.105    0.12    0.085   0.12   0.11   
+
+country      South Korea   UK    USA  
+GMM\_Cluster                           
+0                    0.1  0.1  0.105  
+    \end{Verbatim}
+
+    
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
