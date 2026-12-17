@@ -1,2 +1,3 @@
-# proyectos_magister
-Repositorio de mis proyectos del programa de master en informática
+# Proyecto de curso INFO337
+Proyecto de investigación estadística para el curso INFO337-Herramientas estadísticas para la investigación.
+Programa Máster en Informática UACh
